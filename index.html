@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Dining | 5-Star Luxury Experience</title>
+
+<style>
+:root{
+    --gold:#C9A227;
+    --black:#0f0f0f;
+    --dark:#1a1a1a;
+    --light:#f5f5f5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--black);
+    color:var(--light);
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav h2{
+    color:var(--gold);
+    letter-spacing:3px;
+    text-shadow:0 0 10px rgba(201,162,39,0.6);
+    animation:goldGlow 3s ease-in-out infinite alternate;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:3.5rem;
+    color:var(--gold);
+    animation:fadeIn 1.5s ease;
+    text-shadow:0 0 15px rgba(201,162,39,0.8);
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:1.2rem;
+    max-width:700px;
+}
+
+/* BUTTON GOLD SHIMMER */
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 30px;
+    background:var(--gold);
+    color:black;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    position:relative;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+    transition:0.6s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    box-shadow:0 0 20px rgba(201,162,39,0.8);
+}
+
+/* SECTIONS */
+section{
+    padding:100px 8%;
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s ease;
+}
+
+section.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.5rem;
+    color:var(--gold);
+    text-shadow:0 0 15px rgba(201,162,39,0.6);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:var(--dark);
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(201,162,39,0.5);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:var(--gold);
+}
+
+.price{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* RESERVATION */
+form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,select{
+    padding:12px;
+    border:none;
+    border-radius:5px;
+}
+
+input:focus,select:focus{
+    outline:none;
+    box-shadow:0 0 10px rgba(201,162,39,0.6);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#000;
+    color:gray;
+}
+
+/* GOLD GLOW ANIMATION */
+@keyframes goldGlow{
+    from{text-shadow:0 0 10px rgba(201,162,39,0.6);}
+    to{text-shadow:0 0 25px rgba(201,162,39,1);}
+}
+
+/* FADE IN */
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1{font-size:2.2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>ELITE DINING</h2>
+    <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservation">Reservation</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <div>
+        <h1>Experience 5-Star Luxury Dining</h1>
+        <p>Indulge in world-class gourmet dishes crafted with premium ingredients.
+        Where elegance meets unforgettable flavor.</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+</div>
+
+<section id="menu">
+    <h2 class="section-title">Signature Luxury Dishes</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+            <div class="card-content">
+                <h3>Wagyu A5 Steak</h3>
+                <p>Japanese A5 Wagyu beef with truffle mashed potatoes.</p>
+                <div class="price">₱8,500</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641">
+            <div class="card-content">
+                <h3>Lobster Thermidor</h3>
+                <p>Fresh Atlantic lobster baked with creamy sauce.</p>
+                <div class="price">₱5,200</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754">
+            <div class="card-content">
+                <h3>Foie Gras Deluxe</h3>
+                <p>Pan-seared duck liver served with fig glaze.</p>
+                <div class="price">₱4,800</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+            <div class="card-content">
+                <h3>Black Truffle Pasta</h3>
+                <p>Handmade pasta infused with fresh truffle.</p>
+                <div class="price">₱3,900</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+            <div class="card-content">
+                <h3>Golden Caviar Platter</h3>
+                <p>Premium imported caviar with crème fraîche.</p>
+                <div class="price">₱12,000</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reservation">
+    <h2 class="section-title">Reserve Your Table</h2>
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="date" required>
+        <select required>
+            <option value="">Number of Guests</option>
+            <option>1-2 Guests</option>
+            <option>3-5 Guests</option>
+            <option>6-10 Guests</option>
+        </select>
+        <button class="btn">Book Reservation</button>
+    </form>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Us | Members</h2>
+    <div style="text-align:center;">
+        <p>Email: asuncionmarvin9@gmail.com          
+                    Asuncion Marvin,-
+                Junicio Sanchez,-
+              Reixinxhie Quirino,-
+             Fermark Farañal,-
+            Rodrigo Dalipe,-
+        </p>
+        <p>Location: Manila, Philippines</p>
+    </div>
+</section>
+
+<footer>
+    © Peta Web | Luxury Redefined
+</footer>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 400;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) {
+            sec.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
